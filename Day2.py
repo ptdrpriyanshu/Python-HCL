@@ -84,3 +84,80 @@ else:
 
 
 
+
+
+
+class BankAccount:
+
+    # 1. Private fields
+    accountCount = 0
+
+    def __init__(self, accountNo, holderName, balance):
+        self.__accountNo = accountNo
+        self.__holderName = holderName
+        self.__balance = balance
+
+        BankAccount.accountCount += 1
+
+    # 2. Getters
+    def getAccountNo(self):
+        return self.__accountNo
+
+    def getHolderName(self):
+        return self.__holderName
+
+    def getBalance(self):
+        return self.__balance
+
+    # 3. Deposit method
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print("Deposit successful:", amount)
+        else:
+            print("Invalid deposit amount!")
+
+    # 4. Withdraw method
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Invalid withdrawal amount!")
+        elif amount > self.__balance:
+            print("Insufficient balance!")
+        else:
+            self.__balance -= amount
+            print("Withdrawal successful:", amount)
+
+    # 5. Display method
+    def display(self):
+        print("Account No:", self.__accountNo)
+        print("Holder Name:", self.__holderName)
+        print("Balance:", self.__balance)
+        print("----------------------")
+
+
+# Main program
+
+# Creating 3 objects
+a1 = BankAccount(101, "Priyanshu", 5000)
+a2 = BankAccount(102, "Rahul", 3000)
+a3 = BankAccount(103, "Aman", 2000)
+
+# Display account details
+a1.display()
+a2.display()
+a3.display()
+
+# Deposit testing
+a1.deposit(1000)
+a1.deposit(-500)
+
+# Withdrawal testing
+a1.withdraw(2000)
+a1.withdraw(10000)
+a1.withdraw(-100)
+
+# Final balance
+print("Final Balance:", a1.getBalance())
+
+# Total accounts created
+print("Total Accounts:", BankAccount.accountCount)
